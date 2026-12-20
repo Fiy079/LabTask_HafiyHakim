@@ -1,4 +1,4 @@
-//For .dat file
+//For .dat and .bin file
 
 import java.io.EOFException;
 import java.io.FileInputStream;
