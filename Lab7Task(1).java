@@ -1,7 +1,9 @@
-//For .txt and. csv file 
+//For .txt and .csv file
 
 import java.util.Scanner;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
 import java.io.IOException;
 import java.io.FileNotFoundException;
 
@@ -46,15 +48,21 @@ public class Q6 {
                 }
             }
             
-            System.out.println("ProductID\tProductName\t\tQuantity\tPricePerUnit\tTotal");
+            PrintWriter out = new PrintWriter(new FileOutputStream("merged.txt"));
             
-            for(int i = 0; i<merged.length; i++){
+            System.out.println("ProductID\tProductName\t\tQuantity\tPricePerUnit\tTotal");
+            out.println("ProductID,ProductName,Quantity,PricePerUnit,Total");
+            
+            for(int i = 0; i<k; i++){
                 for(int j = 0; j<merged[0].length;j++){
                     System.out.printf(merged[i][j]+"\t\t");
                 }
-                    System.out.println("");
+                System.out.println("");
+                
+                out.println(merged[i][0]+","+merged[i][1]+","+merged[i][2]+","+merged[i][3]+","+merged[i][4]);
             }
             
+            out.close();
             
         }catch(FileNotFoundException e){
             System.out.println("File was not found");
